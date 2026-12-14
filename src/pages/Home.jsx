@@ -9,14 +9,10 @@ import FAQ from '../components/FAQ'
 import LogoSlider from '../components/LogoSlider'
 import RecentNews from '../components/RecentNews'
 import Reference from '../components/Reference'
-// import NavBar from '../components/NavBar'
-// import { useTranslation } from 'react-i18next';
-import PageSeo from '../components/PageSeo';
 
 const Home = () => {
   return (
     <div>
-        <PageSeo pageKey="home" />
         <Hero />
         <About />
         <Services />

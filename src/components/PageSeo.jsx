@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 
-const PageSeo = ({ pageKey, image, article = false, structuredData }) => {
+const PageSeo = ({ pageKey, image, article = false, noindex = false, structuredData }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const currentLang = location.pathname.split('/')[1] || 'en';
@@ -60,13 +60,13 @@ const PageSeo = ({ pageKey, image, article = false, structuredData }) => {
           key={lang}
           rel="alternate"
           hrefLang={lang}
-          href={`${siteUrl}${lang === 'en' ? '' : `/${lang}`}${pathWithoutLang || '/'}`}
+          href={`${siteUrl}/${lang}${pathWithoutLang}`}
         />
       ))}
-      <link rel="alternate" hrefLang="x-default" href={`${siteUrl}${pathWithoutLang || '/'}`} />
+      <link rel="alternate" hrefLang="x-default" href={`${siteUrl}/en${pathWithoutLang}`} />
       
       {/* Robots */}
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
       
       {/* Structured Data */}
       {structuredData && (

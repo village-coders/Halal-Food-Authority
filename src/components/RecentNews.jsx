@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import image from '../assets/imgi_16_ezgif.com-animated-gif-maker-2-5 (1).gif';
 import image2 from '../assets/imgi_17_Press-Release.png';
 import image3 from '../assets/imgi_24_UK-and-Indonesia-Promote-New-Economic-Ties-768x432.png';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 export default function RecentNews() {
   const { t, i18n } = useTranslation();
@@ -31,7 +31,7 @@ export default function RecentNews() {
               <div className="news-content">
                 <h3 className="news-card-title">{item.title}</h3>
                 <p className="news-excerpt">{item.excerpt}</p>
-                <a href={newsLinks[index]} className="read-more">{t('home.news.readMore')}</a>
+                <Link to={newsLinks[index]} className="read-more">{t('home.news.readMore')}</Link>
               </div>
             </div>
           ))}

@@ -17,7 +17,6 @@ import KMFDS from '../assets/imgi_7_3-3.png';
 import HALAL from '../assets/imgi_8_4-3.png';
 import HALALGim from '../assets/imgi_9_5-3.png';
 import Qatar from '../assets/imgi_10_6-3.png';
-import HalalInd from '../assets/imgi_11_Untitled-design-7.png';
 import SASO from '../assets/imgi_12_7-3.png';
 
 

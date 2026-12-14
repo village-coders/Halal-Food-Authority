@@ -123,10 +123,8 @@ function GlobalSeo() {
       {/* <meta name="msvalidate.01" content="YOUR_BING_CODE" /> */}
       
       {/* Favicon */}
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-      <link rel="manifest" href="/site.webmanifest" />
+      <link rel="icon" type="image/png" href="/favicon.png" />
+      <link rel="apple-touch-icon" href="/favicon.png" />
       
       {/* Theme Color */}
       <meta name="theme-color" content="#2A5C3D" />
@@ -140,9 +138,10 @@ function GlobalSeo() {
           "url": "https://halalfoodauthority.com",
           "logo": "https://halalfoodauthority.com/favicon.png",
           "sameAs": [
-            "https://facebook.com/halalfoodauthority",
-            "https://twitter.com/halalauthority",
-            "https://linkedin.com/company/halal-food-authority"
+            "https://www.facebook.com/HalalFoodAuthorityUK",
+            "https://x.com/hfa_uk",
+            "https://www.instagram.com/halalfoodauthority_uk/",
+            "https://www.linkedin.com/company/halal-food-authority-limited"
           ],
           "contactPoint": {
             "@type": "ContactPoint",
@@ -311,7 +310,7 @@ function MainContent() {
           path="*"
           element={
             <>
-              <PageSeo pageKey="notFound" />
+              <PageSeo pageKey="notFound" noindex />
               <NotFound />
             </>
           }

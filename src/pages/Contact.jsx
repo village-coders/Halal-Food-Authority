@@ -1,8 +1,33 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MdCall, MdMailOutline, MdLocationPin } from "react-icons/md";
 
 const Contact = () => {
   const { t } = useTranslation();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    companyName: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const recipient = t("contactPage.contactInfo.email");
+    const subject = encodeURIComponent(
+      `Contact Inquiry from ${formData.name}${formData.companyName ? ` (${formData.companyName})` : ""}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.companyName || "N/A"}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    setFormData({ name: "", email: "", companyName: "", message: "" });
+  };
 
   return (
     <div className="cert-procedure ">
@@ -15,35 +40,50 @@ const Contact = () => {
                 <h2>{t('contactPage.leftSide.heading')}</h2>
                 <p>{t('contactPage.leftSide.description')}</p>
             </div>
-            <form>
+            <form onSubmit={handleSubmit}>
                 <div className="form-group">
                     <label htmlFor="name">{t('contactPage.form.name.label')} <span>{t('contactPage.form.required')}</span></label>
                     <input 
+                      id="name"
                       type="text" 
                       name="name" 
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
                       placeholder={t('contactPage.form.name.placeholder')}
                     />
                 </div>
                 <div className="form-group">
                     <label htmlFor="email">{t('contactPage.form.email.label')} <span>{t('contactPage.form.required')}</span></label>
                     <input 
-                      type="text" 
+                      id="email"
+                      type="email" 
                       name="email" 
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
                       placeholder={t('contactPage.form.email.placeholder')}
                     />
                 </div>
                 <div className="form-group">
                     <label htmlFor="companyName">{t('contactPage.form.companyName.label')}</label>
                     <input 
+                      id="companyName"
                       type="text" 
                       name="companyName" 
+                      value={formData.companyName}
+                      onChange={handleChange}
                       placeholder={t('contactPage.form.companyName.placeholder')}
                     />
                 </div>
                 <div className="form-group">
                     <label htmlFor="message">{t('contactPage.form.message.label')} <span>{t('contactPage.form.required')}</span></label>
                     <textarea 
+                      id="message"
                       name="message" 
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
                       placeholder={t('contactPage.form.message.placeholder')}
                     ></textarea>
                 </div>
@@ -59,7 +99,7 @@ const Contact = () => {
             </div>
             <div className="item">
                 <MdMailOutline />
-                <a target="blank" href={`mailto:${t('contactPage.contactInfo.email')}`}>
+                <a href={`mailto:${t('contactPage.contactInfo.email')}`}>
                   {t('contactPage.contactInfo.email')}
                 </a>
             </div>

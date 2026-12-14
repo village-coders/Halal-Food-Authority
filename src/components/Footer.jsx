@@ -2,7 +2,7 @@ import React from 'react';
 import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import logo from '../assets/imgi_19_Green-logo.png';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 export default function Footer() {
   const { t, i18n } = useTranslation();
@@ -28,10 +28,10 @@ export default function Footer() {
         <div className="footer-col">
           <h4 className="footer-heading">{t('home.footer.quickLinks')}</h4>
           <ul className="footer-links">
-            <li><a href={`/${currentLang}`}>{t('home.footer.links.home')}</a></li>
-            <li><a href={`/${currentLang}/about`}>{t('home.footer.links.about')}</a></li>
-            <li><a href={`/${currentLang}/faq`}>{t('home.footer.links.faq')}</a></li>
-            <li><a href={`/${currentLang}/contact`}>{t('home.footer.links.contact')}</a></li>
+            <li><Link to={`/${currentLang}`}>{t('home.footer.links.home')}</Link></li>
+            <li><Link to={`/${currentLang}/about`}>{t('home.footer.links.about')}</Link></li>
+            <li><Link to={`/${currentLang}/faqs`}>{t('home.footer.links.faq')}</Link></li>
+            <li><Link to={`/${currentLang}/contact`}>{t('home.footer.links.contact')}</Link></li>
           </ul>
         </div>
 
@@ -39,11 +39,11 @@ export default function Footer() {
         <div className="footer-col">
           <h4 className="footer-heading">{t('home.footer.importantLinks')}</h4>
           <ul className="footer-links">
-            <li><a target='blank' href="https://hfa-portals.com/">{t('home.footer.links.apply')}</a></li>
-            <li><a href={`/${currentLang}/events`}>{t('home.footer.links.events')}</a></li>
-            <li><a href={`/${currentLang}/fee-policy`}>{t('home.footer.links.feePolicy')}</a></li>
-            <li><a href={`/${currentLang}/hfa-quality-policy`}>{t('home.footer.links.qualityPolicy')}</a></li>
-            <li><a href={`/${currentLang}/certification/procedure`}>{t('home.footer.links.procedure')}</a></li>
+            <li><a target="_blank" rel="noopener noreferrer" href="https://hfaportal.company">{t('home.footer.links.apply')}</a></li>
+            <li><Link to={`/${currentLang}/our-events`}>{t('home.footer.links.events')}</Link></li>
+            <li><Link to={`/${currentLang}/fee-policy`}>{t('home.footer.links.feePolicy')}</Link></li>
+            <li><Link to={`/${currentLang}/hfa-quality-policy`}>{t('home.footer.links.qualityPolicy')}</Link></li>
+            <li><Link to={`/${currentLang}/certification/procedure`}>{t('home.footer.links.procedure')}</Link></li>
           </ul>
         </div>
 
@@ -69,10 +69,10 @@ export default function Footer() {
             <a href="#">{t('home.footer.links.privacy')}</a>
           </div>
           <div className="social-icons">
-            <a target='blank' href="https://www.facebook.com/HalalFoodAuthorityUK?_rdc=2&_rdr#" aria-label={t('home.footer.social.facebook')}><Facebook size={20} /></a>
-            <a target='blank' href="https://x.com/hfa_uk?lang=en-GB" aria-label={t('home.footer.social.twitter')}><Twitter size={20} /></a>
-            <a target='blank' href="https://www.instagram.com/halalfoodauthority_uk/" aria-label={t('home.footer.social.instagram')}><Instagram size={20} /></a>
-            <a target='blank' href="https://www.linkedin.com/company/halal-food-authority-limited?trk=public_profile_topcard-current-company&originalSubdomain=uk" aria-label={t('home.footer.social.linkedin')}><Linkedin size={20} /></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/HalalFoodAuthorityUK?_rdc=2&_rdr#" aria-label={t('home.footer.social.facebook')}><Facebook size={20} /></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://x.com/hfa_uk?lang=en-GB" aria-label={t('home.footer.social.twitter')}><Twitter size={20} /></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/halalfoodauthority_uk/" aria-label={t('home.footer.social.instagram')}><Instagram size={20} /></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/halal-food-authority-limited?trk=public_profile_topcard-current-company&originalSubdomain=uk" aria-label={t('home.footer.social.linkedin')}><Linkedin size={20} /></a>
           </div>
         </div>
       </div>

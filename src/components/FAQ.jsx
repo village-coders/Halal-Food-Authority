@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
-
-// Import translations (you might need to adjust the import based on your i18n setup)
-
+import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 export default function FAQ() {
   const [open, setOpen] = useState(1);
   const [open2, setOpen2] = useState(1);
-  
+  const navigate = useNavigate();
+  const { lng } = useParams();
+
   // Access translations
-  const {t} = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currentLang = lng ?? i18n.resolvedLanguage ?? "en";
 
   return (
     <section className="faq">
@@ -164,7 +165,11 @@ export default function FAQ() {
           </div>
         </div>
 
-        <button className="read-more">
+        <button
+          type="button"
+          className="read-more"
+          onClick={() => navigate(`/${currentLang}/faqs`)}
+        >
           {t("home.faq.readMore")} <ArrowRight />
         </button>
       </div>

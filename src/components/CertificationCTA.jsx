@@ -31,7 +31,7 @@ const CertificationCTA = () => {
           {...fadeInUp} 
           transition={{ ...fadeInUp.transition, delay: 0.4 }}
         >
-          <a target='blank' href="https://hfa-portal.com">
+          <a target="_blank" rel="noopener noreferrer" href="https://hfaportal.company">
             {t('certificationProcedure.certificationCTA.applyButton')}
           </a>
         </motion.div>
