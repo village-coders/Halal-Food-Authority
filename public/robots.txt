@@ -5,15 +5,3 @@ Disallow: /private/
 Disallow: /api/
 
 Sitemap: https://halalfoodauthority.com/sitemap.xml
-
-User-agent: Googlebot
-Allow: /
-Disallow: /admin/
-
-User-agent: Bingbot
-Allow: /
-Disallow: /admin/
-
-User-agent: Yandex
-Allow: /
-Disallow: /admin/
